@@ -1,0 +1,473 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 공통 버튼 스타일 */
+.game-btn, .lobby-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.game-btn:hover, .lobby-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.game-btn:active, .lobby-btn:active {
+    transform: translateY(0);
+}
+
+.game-btn.secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+}
+
+.game-btn.small, .small-btn {
+    padding: 8px 16px;
+    font-size: 0.9em;
+}
+
+/* 로비 화면 */
+.lobby {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.lobby-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 100%;
+}
+
+.lobby-container h1 {
+    color: #667eea;
+    text-align: center;
+    font-size: 2.8em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lobby-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.input-group input {
+    padding: 12px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.lobby-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.divider {
+    text-align: center;
+    color: #999;
+    font-weight: 500;
+    margin: 5px 0;
+}
+
+.lobby-message {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.lobby-message.error {
+    background: #ffe0e0;
+    color: #c00;
+}
+
+.lobby-message.success {
+    background: #e0ffe0;
+    color: #0a0;
+}
+
+/* 대기실 화면 */
+.waiting-room {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.waiting-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
+    width: 100%;
+}
+
+.waiting-container h1 {
+    color: #667eea;
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.room-info {
+    text-align: center;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.room-code {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.8em;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.players-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.player-slot {
+    flex: 1;
+    background: #f5f5f5;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.player-slot h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.player-info {
+    min-height: 80px;
+}
+
+.player-name {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.player-status {
+    color: #666;
+    font-size: 1em;
+}
+
+.player-status.ready {
+    color: #00aa00;
+    font-weight: bold;
+}
+
+.vs {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #667eea;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.waiting-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.waiting-buttons button {
+    flex: 1;
+}
+
+.waiting-info {
+    margin-top: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 1.05em;
+}
+
+/* 게임 화면 */
+.game-screen {
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-container {
+    display: flex;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.player-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.player-header {
+    text-align: center;
+}
+
+.player-header h2 {
+    color: #667eea;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.score-display {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.score-item .label {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+.score-item .value {
+    font-size: 1.6em;
+    font-weight: bold;
+}
+
+.game-board-wrapper {
+    display: flex;
+    gap: 15px;
+}
+
+canvas {
+    background: #1a1a2e;
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.next-piece-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.next-piece-container h4 {
+    color: #667eea;
+    text-align: center;
+    font-size: 1em;
+}
+
+#my-next-canvas {
+    background: white;
+    border: 2px solid #667eea;
+}
+
+.game-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.vs-large {
+    font-size: 4em;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.controls-info {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.controls-info h4 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.controls-info p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 0.95em;
+}
+
+/* 게임 결과 오버레이 */
+.game-result {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.result-content {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+}
+
+.result-content h2 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+}
+
+.result-content h2.win {
+    color: #00aa00;
+}
+
+.result-content h2.lose {
+    color: #ff6b6b;
+}
+
+.result-content p {
+    font-size: 1.3em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.result-stats {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.result-stats p {
+    margin: 10px 0;
+    font-size: 1.2em;
+}
+
+.result-stats span {
+    color: #667eea;
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+/* 반응형 */
+@media (max-width: 1200px) {
+    .game-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .game-center {
+        flex-direction: row;
+        padding: 20px 0;
+    }
+
+    .vs-large {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 768px) {
+    canvas {
+        width: 200px !important;
+        height: 400px !important;
+    }
+
+    .lobby-container, .waiting-container {
+        padding: 25px;
+    }
+
+    .players-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .vs {
+        transform: rotate(90deg);
+    }
+}

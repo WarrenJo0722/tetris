@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테트리스 온라인 - 2인 대전</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 로비 화면 -->
+    <div id="lobby" class="lobby">
+        <div class="lobby-container">
+            <h1>테트리스 온라인</h1>
+            <div class="lobby-content">
+                <div class="input-group">
+                    <label for="player-name">닉네임</label>
+                    <input type="text" id="player-name" placeholder="닉네임을 입력하세요" maxlength="12">
+                </div>
+
+                <div class="lobby-buttons">
+                    <button id="create-room-btn" class="lobby-btn">방 만들기</button>
+                    <div class="divider">또는</div>
+                    <div class="input-group">
+                        <label for="room-id">방 코드</label>
+                        <input type="text" id="room-id" placeholder="방 코드 입력" maxlength="6">
+                    </div>
+                    <button id="join-room-btn" class="lobby-btn">방 참가</button>
+                </div>
+
+                <div id="lobby-message" class="lobby-message hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 대기실 화면 -->
+    <div id="waiting-room" class="waiting-room hidden">
+        <div class="waiting-container">
+            <h1>대기실</h1>
+            <div class="room-info">
+                <p>방 코드: <span id="room-code" class="room-code">------</span></p>
+                <button id="copy-code-btn" class="small-btn">복사</button>
+            </div>
+
+            <div class="players-container">
+                <div class="player-slot">
+                    <h3>플레이어 1</h3>
+                    <div id="player1-info" class="player-info">
+                        <p class="player-name">-</p>
+                        <p class="player-status">대기 중...</p>
+                    </div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="player-slot">
+                    <h3>플레이어 2</h3>
+                    <div id="player2-info" class="player-info">
+                        <p class="player-name">-</p>
+                        <p class="player-status">대기 중...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="waiting-buttons">
+                <button id="ready-btn" class="game-btn">준비</button>
+                <button id="leave-room-btn" class="game-btn secondary">나가기</button>
+            </div>
+
+            <div class="waiting-info">
+                <p>두 플레이어 모두 준비하면 게임이 시작됩니다!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div id="game-screen" class="game-screen hidden">
+        <div class="game-container">
+            <!-- 플레이어 1 (나) -->
+            <div class="player-section">
+                <div class="player-header">
+                    <h2 id="my-name">플레이어 1</h2>
+                    <div class="score-display">
+                        <div class="score-item">
+                            <span class="label">점수</span>
+                            <span id="my-score" class="value">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="label">라인</span>
+                            <span id="my-lines" class="value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-board-wrapper">
+                    <canvas id="my-canvas" width="300" height="600"></canvas>
+                    <div class="next-piece-container">
+                        <h4>다음 블록</h4>
+                        <canvas id="my-next-canvas" width="100" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VS 중앙 -->
+            <div class="game-center">
+                <div class="vs-large">VS</div>
+                <div class="controls-info">
+                    <h4>조작법</h4>
+                    <p>← → : 좌우 이동</p>
+                    <p>↓ : 빠른 낙하</p>
+                    <p>↑ : 회전</p>
+                    <p>Space : 즉시 낙하</p>
+                </div>
+                <button id="forfeit-btn" class="game-btn secondary small">포기</button>
+            </div>
+
+            <!-- 플레이어 2 (상대) -->
+            <div class="player-section">
+                <div class="player-header">
+                    <h2 id="opponent-name">플레이어 2</h2>
+                    <div class="score-display">
+                        <div class="score-item">
+                            <span class="label">점수</span>
+                            <span id="opponent-score" class="value">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="label">라인</span>
+                            <span id="opponent-lines" class="value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-board-wrapper">
+                    <canvas id="opponent-canvas" width="300" height="600"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- 게임 오버 오버레이 -->
+        <div id="game-result" class="game-result hidden">
+            <div class="result-content">
+                <h2 id="result-title">승리!</h2>
+                <p id="result-message"></p>
+                <div class="result-stats">
+                    <p>최종 점수: <span id="final-score">0</span></p>
+                    <p>클리어한 라인: <span id="final-lines">0</span></p>
+                </div>
+                <button id="return-lobby-btn" class="game-btn">로비로 돌아가기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
